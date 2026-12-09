@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Nur Fatin Ashikin — Game and UI/UX Developer portfolio">
+  <title>Nur Fatin Ashikin | Game & UI/UX Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17141f;
+      --cream: #fff5dc;
+      --lav: #c7b7ff;
+      --pink: #ed62a7;
+      --coral: #ff8876;
+      --yellow: #ffd96b;
+      --teal: #62c9b5;
+      --card: #272236;
+      --line: rgba(255,255,255,.11);
+      --muted: #bfb8cb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: #f9f5ff;
+      background: #17141f;
+      overflow-x: hidden;
+    }
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(124,82,219,.22), transparent 23rem),
+        radial-gradient(circle at 8% 55%, rgba(237,98,167,.09), transparent 18rem),
+        linear-gradient(145deg, #191520, #11101a);
+    }
+    body:after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+    }
+    .container { width: min(1180px, calc(100% - 48px)); margin: auto; }
+    a { color: inherit; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 76px;
+      background: rgba(17,16,26,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-size: 23px;
+      text-decoration: none;
+    }
+    .brand i { color: var(--yellow); font-style: normal; }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a {
+      text-decoration: none;
+      color: #ddd7e8;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--yellow);
+      background: rgba(255,255,255,.06);
+    }
+    .nav-links a.active:after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 2px;
+      background: var(--pink);
+      border-radius: 99px;
+    }
+    .menu {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 24px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      padding: 48px 0 88px;
+      border-radius: 0 0 38px 38px;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: 0 0 38px 38px;
+      background:
+        linear-gradient(90deg, rgba(10,12,24,.82) 0%, rgba(10,12,24,.58) 40%, rgba(10,12,24,.30) 70%, rgba(10,12,24,.20) 100%),
+        linear-gradient(180deg, rgba(10,12,24,.22) 0%, transparent 30%, transparent 70%, rgba(10,12,24,.40) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 32px;
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    .hero-copy-col { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--yellow);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 30px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--pink);
+    }
+    h1, h2, h3 { font-family: 'Fraunces', serif; }
+    h1 {
+      font-size: clamp(52px, 7vw, 86px);
+      line-height: .96;
+      letter-spacing: -.04em;
+      margin: 18px 0 22px;
+      max-width: 760px;
+      color: var(--cream);
+    }
+    h1 em { color: var(--lav); font-style: normal; }
+    .hero-copy {
+      max-width: 560px;
+      color: #e8e0f4;
+      font-size: 17px;
+      line-height: 1.75;
+      margin: 0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      min-height: 48px;
+      padding: 13px 20px;
+      border: 1.5px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: .25s;
+      color: #f9f5ff;
+      background: rgba(255,255,255,.06);
+    }
+    .btn-primary {
+      background: var(--lav);
+      color: var(--ink);
+      border-color: var(--lav);
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 10px 24px rgba(199,183,255,.28);
+    }
+
+    .hero-art {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    .character-button {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      margin: 0 auto;
+      background: transparent !important;
+      border: 0 !important;
+      padding: 0 !important;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .puteri {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: min(100%, 390px);
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+      object-position: center center;
+      filter: drop-shadow(0 18px 24px rgba(8,12,28,.42));
+    }
+    .speech {
+      position: absolute;
+      z-index: 5;
+      left: 8%;
+      right: 8%;
+      bottom: 3%;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      border-radius: 26px;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: .01em;
+      text-align: center;
+      box-shadow: 7px 7px 0 var(--pink);
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,.5);
+    }
+    .speech span { color: #c9a227; margin-left: 4px; }
+
+    section { padding: 100px 0; scroll-margin-top: 76px; }
+    section:nth-of-type(even) {
+      background: linear-gradient(135deg, rgba(182,156,255,.055), rgba(85,203,187,.035));
+      border-block: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .kicker {
+      color: var(--teal);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    .kicker:before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 3px;
+      margin-right: 8px;
+      vertical-align: middle;
+      background: var(--teal);
+    }
+    h2 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1;
+      margin: 8px 0 0;
+    }
+    .section-head h2:after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 7px;
+      margin-top: 14px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pink), var(--lav), var(--yellow));
+    }
+    .grid2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .panel { border: 1px solid var(--line); border-radius: 24px; background: var(--card); }
+    .profile {
+      padding: 34px;
+      background: linear-gradient(145deg, #694ab1, #3c5571);
+      min-height: 260px;
+    }
+    .profile p { font-size: 19px; line-height: 1.7; margin: 0; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+    }
+    .stat strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 38px;
+      color: var(--cream);
+    }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .timeline { display: grid; gap: 14px; }
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--lav);
+      border-radius: 20px;
+      background: var(--card);
+    }
+    .timeline-card:nth-child(2) { border-left-color: var(--coral); }
+    .timeline-card:nth-child(3) { border-left-color: var(--teal); }
+    .timeline-card:nth-child(4) { border-left-color: var(--yellow); }
+    .date { color: var(--yellow); font-size: 13px; font-weight: 800; }
+    .timeline-card h3 { font-size: 20px; margin: 0 0 8px; }
+    .timeline-card p { color: var(--muted); line-height: 1.65; margin: 0; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .education-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--yellow);
+      border-radius: 20px;
+      background: var(--card);
+    }
+    .education-card:nth-child(2) { border-left-color: var(--teal); }
+    .education-card h3 { margin: 12px 0 8px; }
+    .education-card p { color: var(--muted); margin: 0; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      min-height: 260px;
+    }
+    .skill-card:nth-child(1) { background: linear-gradient(145deg, #31304a, #29243a); }
+    .skill-card:nth-child(2) { background: linear-gradient(145deg, #493044, #32263a); }
+    .skill-card:nth-child(3) { background: linear-gradient(145deg, #263d40, #20313a); }
+    .skill-card h3 { margin: 0 0 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .chip:hover {
+      transform: translateY(-3px);
+      background: var(--lav);
+      color: var(--ink);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .filter {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: white;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter.active {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--pink);
+    }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      overflow: hidden;
+      transition: .32s;
+    }
+    .project:hover {
+      transform: translateY(-7px);
+      box-shadow: 10px 10px 0 rgba(182,156,255,.15);
+    }
+    .project.hidden { display: none; }
+    .project-media {
+      height: 220px;
+      background: linear-gradient(135deg, #6041a5, #ed62a7);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .project-media img { width: 100%; height: 100%; object-fit: contain; }
+    .project-media iframe { width: 100%; height: 100%; border: 0; }
+    .project:nth-child(3) .project-media { background: linear-gradient(135deg, #245d5b, #55cbbb); }
+    .project:nth-child(4) .project-media { background: linear-gradient(135deg, #6d4d28, #ffd66b); }
+    .project-body { padding: 22px; }
+    .project-body h3 { margin: 0 0 8px; }
+    .project-body p { color: var(--muted); line-height: 1.55; margin: 0 0 16px; }
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .project-link {
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 2px solid var(--yellow);
+    }
+    .leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .lead-card {
+      padding: 24px;
+      min-height: 210px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--lav);
+      border-radius: 18px;
+      background: var(--card);
+    }
+    .lead-card:nth-child(2) { border-top-color: var(--coral); }
+    .lead-card:nth-child(3) { border-top-color: var(--teal); }
+    .lead-card h3 { margin: 12px 0 8px; }
+    .lead-card p { color: var(--muted); line-height: 1.55; margin: 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .service {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      min-height: 170px;
+    }
+    .service h3 { font-size: 18px; margin: 0 0 9px; }
+    .service p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+    .service:nth-child(1) { border-top: 4px solid var(--lav); }
+    .service:nth-child(2) { border-top: 4px solid var(--pink); }
+    .service:nth-child(3) { border-top: 4px solid var(--teal); }
+    .service:nth-child(4) { border-top: 4px solid var(--yellow); }
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      align-items: center;
+      gap: 28px;
+      padding: 48px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 28px;
+      background: linear-gradient(135deg, #6041a5, #b14e8d);
+      box-shadow: 12px 12px 0 var(--coral);
+    }
+    .contact-box h2 { max-width: 650px; }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-links a {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      transition: .2s;
+    }
+    .contact-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+    footer {
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #aaa2b7;
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .scroll-progress {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--pink);
+      z-index: 60;
+    }
+    .scroll-indicator {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      display: grid;
+      justify-items: center;
+      color: rgba(255,255,255,.85);
+      font-size: 12px;
+      gap: 5px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .scroll-indicator i {
+      width: 22px;
+      height: 34px;
+      border: 2px solid rgba(255,255,255,.75);
+      border-radius: 99px;
+      position: relative;
+    }
+    .scroll-indicator i:after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--yellow);
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+      animation: mouseWheel 1.6s ease-in-out infinite;
+    }
+    .scroll-indicator b {
+      font-size: 16px;
+      animation: arrowDrop 1.6s ease-in-out infinite;
+    }
+    @keyframes mouseWheel {
+      50% { transform: translate(-50%, 8px); opacity: .35; }
+    }
+    @keyframes arrowDrop {
+      50% { transform: translateY(5px); }
+    }
+
+    @media (max-width: 980px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .leadership-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .container { width: min(1180px, calc(100% - 32px)); }
+      .menu { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 16px;
+        right: 16px;
+        padding: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        flex-direction: column;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { width: 100%; }
+      .hero { padding: 36px 0 76px; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        width: min(1180px, calc(100% - 32px));
+      }
+      .hero-art {
+        width: min(340px, 92%);
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .puteri { width: min(100%, 340px); }
+      .speech {
+        left: 6%;
+        right: 6%;
+        bottom: 2%;
+        min-height: 72px;
+        padding: 16px 22px;
+        font-size: 22px;
+        border-radius: 22px;
+        box-shadow: 5px 5px 0 var(--pink);
+      }
+      .grid2,
+      .education-grid,
+      .projects-grid { grid-template-columns: 1fr; }
+      .timeline-card { grid-template-columns: 1fr; }
+      .skills-grid,
+      .leadership-grid,
+      .services-grid { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; }
+      section { padding: 76px 0; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(1180px, calc(100% - 24px)); }
+      h1 { font-size: 44px; }
+      .hero { min-height: auto; padding: 28px 0 68px; }
+      .hero-inner { width: min(1180px, calc(100% - 24px)); }
+      .hero-art { width: min(300px, 90%); max-width: 300px; }
+      .puteri { width: min(100%, 300px); }
+      .speech {
+        left: 5%;
+        right: 5%;
+        bottom: 2%;
+        min-height: 64px;
+        padding: 14px 18px;
+        font-size: 18px;
+        border-radius: 18px;
+        box-shadow: 4px 4px 0 var(--pink);
+      }
+      .actions { flex-direction: column; }
+      .btn { justify-content: center; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 16px; }
+      .stat strong { font-size: 30px; }
+      .section-head h2 { font-size: 42px; }
+      .project-media { height: 210px; }
+      .contact-box { padding: 28px 20px; }
+      .project-meta { flex-direction: column; }
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+  <nav>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home">Fatin<i>. ✦</i></a>
+        <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a class="active" href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="bg-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy-col">
+          <div class="eyebrow">Game Development · UI/UX · Interactive Experiences</div>
+          <h1>Game &amp; <em>UI/UX</em><br>Developer</h1>
+          <p class="hero-copy">I'm Nur Fatin Ashikin, a game development graduate turning creative concepts into intuitive interfaces and immersive interactive experiences.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View My Work ↗</a>
+            <a class="btn" href="mailto:fatinashikin9@gmail.com">Get In Touch →</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <button class="character-button" type="button" id="character" aria-label="Show Fatin character information">
+            <img class="puteri" src="generated-image_2026.png" alt="Nur Fatin character">
+          </button>
+          <div class="speech">Hello, I'm Fatin! <span>✦</span></div>
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+        <b>↓</b>
+      </div>
+    </section>
+
+<section id="about"><div class="container"><div class="section-head reveal"><div><div class="kicker">01 / Profile</div><h2>Design meets play.</h2></div></div><div class="grid2 reveal"><article class="profile"><p>I combine technical development with a user-centered mindset to build responsive games, purposeful interfaces, and memorable digital experiences. My approach is collaborative, iterative, and grounded in continuous learning.</p></article><div class="stats"><article class="stat"><strong>3+</strong><span>Years of creative leadership</span></article><article class="stat"><strong>C#</strong><span>Unity gameplay & UI</span></article><article class="stat"><strong>WebGL</strong><span>Interactive game builds</span></article><article class="stat"><strong>UX</strong><span>Wireframes & prototypes</span></article></div></div></div></section>
+
+    <section id="experience"><div class="container"><div class="section-head reveal"><div><div class="kicker">02 / Experience</div><h2>Where I’ve grown.</h2></div></div><div class="timeline"><article class="timeline-card reveal"><div class="date">Aug 2026 — Dec 2026</div><div><h3>Unity Developer, UI/UX &amp; Game Design · Mechanikos</h3><p>Designed interactive UI/UX components, wireframes, and prototypes in Figma. Implemented UI layouts and HUD elements in Unity using C# and DOTween. Developed gameplay mechanics, state logic, and custom audio while playtesting and debugging with the team.</p></div></article><article class="timeline-card reveal"><div class="date">Mar 2023 — Jul 2023</div><div><h3>IT Service Management / Designer · Armeria Bangsar</h3><p>Designed promotional posters and magazine layouts, managed digital assets and IT workflows, and delivered creative outputs that met technical and aesthetic standards.</p></div></article><article class="timeline-card reveal"><div class="date">Aug 2021 — Feb 2022</div><div><h3>Work Study Scheme · UniKL MIIT Finance Department</h3><p>Verified and audited MARA student documentation, maintained confidential records with 100% accuracy, and supported daily document processing and filing.</p></div></article><article class="timeline-card reveal"><div class="date">Oct 2021 — Jan 2022</div><div><h3>Part-time Cashier · NSK Grocer, Quill City Mall</h3><p>Managed front-end transactions, maintained cash accuracy, and provided efficient customer service in a high-volume retail setting.</p></div></article></div></div></section>
+
+    <section id="education"><div class="container"><div class="section-head reveal"><div><div class="kicker">03 / Education</div><h2>Learning by creating.</h2></div></div><div class="education-grid"><article class="education-card reveal"><span class="date">Oct 2023 — Present</span><h3>Bachelor of Game Development (Hons)</h3><p>Universiti Kuala Lumpur · UniKL MIIT</p></article><article class="education-card reveal"><span class="date">Jul 2020 — Jul 2023</span><h3>Diploma in Multimedia</h3><p>Universiti Kuala Lumpur · UniKL MIIT</p></article></div></div></section>
+
+    <section id="skills"><div class="container"><div class="section-head reveal"><div><div class="kicker">04 / Skills</div><h2>My toolkit.</h2></div></div><div class="skills-grid"><article class="skill-card reveal"><h3>UI/UX &amp; Design</h3><div class="chips"><span class="chip">Figma</span><span class="chip">Wireframing</span><span class="chip">Prototyping</span><span class="chip">Design Systems</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span></div></article><article class="skill-card reveal"><h3>Game Development</h3><div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Blender</span><span class="chip">DOTween</span><span class="chip">WebGL</span></div></article><article class="skill-card reveal"><h3>Creative &amp; Technical</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">MySQL</span><span class="chip">Sound Design</span><span class="chip">Adobe Audition</span><span class="chip">Visual Storytelling</span></div></article></div></div></section>
+
+    <section id="projects"><div class="container"><div class="section-head reveal"><div><div class="kicker">05 / My Work</div><h2>Selected projects.</h2></div></div><div class="filters reveal"><button class="filter active" data-filter="all">All Work</button><button class="filter" data-filter="game">Games</button><button class="filter" data-filter="ui">UI/UX</button><button class="filter" data-filter="internship">Internship</button></div><div class="projects-grid"><article class="project reveal" data-category="game ui"><div class="project-media"><img src="generated-image_2026.png" alt="Nur Fatin 3D First-Person Adventure"></div><div class="project-body"><h3>3D First-Person Adventure</h3><p>Final Year Project · Lead developer for a Unity adventure-puzzle game featuring core mechanics, C# state logic, custom audio, UI systems, and playtesting.</p><div class="project-meta"><div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Sound Design</span></div></div></div></article><article class="project reveal" data-category="game ui internship"><div class="project-media"><iframe src="https://drive.google.com/file/d/1_qso_UCARGPqJMHHv34dQK5DA4Nf82ff/preview" title="Buku Pintar Sejarah demo"></iframe></div><div class="project-body"><h3>Buku Pintar Sejarah · Sejarah Tingkatan 1</h3><p>Internship project · Designed Figma flows and translated them into an interactive WebGL experience with responsive buttons, HUD displays, score tracking, and DOTween animations.</p><div class="project-meta"><div class="tags"><span class="tag">Unity</span><span class="tag">Figma</span><span class="tag">WebGL</span></div><a class="project-link" href="https://bps.mechanikos.com/" target="_blank" rel="noopener">View project ↗</a></div></div></article><article class="project reveal" data-category="game ui internship"><div class="project-media"><iframe src="https://drive.google.com/file/d/1w6U0EOni6qtRrNENWpeg-x7DmWpDjA7w/preview" title="Adiwira Nutrisi demo"></iframe></div><div class="project-body"><h3>Adiwira Nutrisi – Gamified Nutrition</h3><p>Internship project · Contributed to a gamified nutrition platform through user flows, interface implementation, interactive C# systems, and quality assurance.</p><div class="project-meta"><div class="tags"><span class="tag">UI/UX</span><span class="tag">Gamification</span><span class="tag">C#</span></div><a class="project-link" href="https://adiwiranutrisi.com/dashboard" target="_blank" rel="noopener">View project ↗</a></div></div></article><article class="project reveal" data-category="ui"><div class="project-media"><span style="font-family:'Fraunces';font-size:64px;color:var(--cream)">UX</span></div><div class="project-body"><h3>Interactive Educational UI Systems</h3><p>Built Figma wireframes and prototypes, then implemented responsive interactions, HUD displays, score systems, DOTween animations, and browser quality assurance.</p><div class="project-meta"><div class="tags"><span class="tag">Figma</span><span class="tag">HUD</span><span class="tag">DOTween</span></div></div></div></article></div></div></section>
+
+    <section id="leadership"><div class="container"><div class="section-head reveal"><div><div class="kicker">06 / Leadership</div><h2>Impact beyond class.</h2></div></div><div class="leadership-grid"><article class="lead-card reveal"><span class="date">2025 — 2026</span><h3>Sub Exco, Welfare &amp; Accommodation</h3><p>UniKL MIIT Student Representative Committee · Managed student welfare initiatives and housing logistics.</p></article><article class="lead-card reveal"><span class="date">2023 — 2025</span><h3>Project &amp; Community Leadership</h3><p>Led Ihya' Ramadhan Iftar Perdana 2.0, Raya IT-Dilfitri, and Wellness Carnival 4.0; represented UniKL in Indonesia and Thailand community projects.</p></article><article class="lead-card reveal"><span class="date">2021 — 2024</span><h3>Residential College Committee</h3><p>Organized college-level events and student engagement activities over three years.</p></article></div></div></section>
+
+    <section id="services"><div class="container"><div class="section-head reveal"><div><div class="kicker">07 / Services</div><h2>What I can contribute.</h2></div></div><div class="services-grid"><article class="service"><h3>Game Design</h3><p>Mechanics, state logic, playtesting, puzzle systems, and story-driven experiences.</p></article><article class="service"><h3>UI/UX Design</h3><p>Wireframes, prototypes, design systems, user flows, and responsive interfaces.</p></article><article class="service"><h3>Unity Development</h3><p>C# gameplay implementation, HUD systems, WebGL builds, animation, and debugging.</p></article><article class="service"><h3>Creative Assets</h3><p>Visual storytelling, poster design, sound design, audio editing, and asset integration.</p></article></div></div></section>
+
+    <section id="contact"><div class="container"><div class="contact-box reveal"><div><div class="kicker">08 / Contact</div><h2>Let’s build something playable.</h2></div><div class="contact-links"><a href="mailto:fatinashikin9@gmail.com">Email: fatinashikin9@gmail.com</a><a href="tel:+60142694117">Phone: 014-2694117</a><a href="https://tutorial-3c.my.canva.site/fatin-wu-portfolio" target="_blank" rel="noopener">View My Portfolio ↗</a></div></div></div></section>
+  </main>
+  <footer class="container"><span>© 2026 Nur Fatin Ashikin</span><span>Jalan Tandok, Bangsar · Kuala Lumpur</span></footer>
+  <script>
+    const menu=document.querySelector('#menu'), navLinks=document.querySelector('#navLinks');
+    menu.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+    window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('#progress').style.width=`${max?(scrollY/max)*100:0}%`});
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});btn.classList.add('active');btn.setAttribute('aria-pressed','true');document.querySelectorAll('.project').forEach(p=>p.classList.toggle('hidden',btn.dataset.filter!== 'all'&&!p.dataset.category.includes(btn.dataset.filter)));}));
+    const sections=document.querySelectorAll('main section[id]');
+    const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===`#${e.target.id}`))}),{rootMargin:'-35% 0px -55%',threshold:0});sections.forEach(s=>navObserver.observe(s));
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.08,rootMargin:'0px 0px -5%'});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    if(window.matchMedia('(pointer:fine)').matches){const hero=document.querySelector('.hero'),puteri=document.querySelector('.puteri');hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;puteri.style.marginLeft=`${x*12}px`;hero.style.setProperty('--pointer-x',`${x*10}px`)});hero.addEventListener('mouseleave',()=>{puteri.style.marginLeft='';hero.style.removeProperty('--pointer-x')})}
+  </script>
+</body>
+</html>
